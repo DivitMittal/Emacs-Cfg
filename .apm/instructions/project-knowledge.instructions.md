@@ -4,7 +4,7 @@ applyTo: "**"
 ---
 
 ## Overview
-Doom Emacs configuration for OS-nixCfg, managed via Nix flakes and nix-doom-emacs-unstraightened.
+Doom Emacs configuration for infra-nixCfg, managed via Nix flakes and nix-doom-emacs-unstraightened.
 
 ## Build/Lint/Test Commands
 - **Check**: `nix flake check` (runs pre-commit hooks and format checks)

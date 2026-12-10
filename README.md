@@ -25,11 +25,11 @@
 
 ---
 
-An elisp [GNU Emacs](https://www.gnu.org/software/emacs/) configuration for [Doom](https://github.com/doomemacs/doomemacs) for [OS-nixCfg](https://github.com/DivitMittal/OS-nixCfg) via [nix home-manager module, i.e., nix-doom-emacs-unstraightened](https://github.com/marienz/nix-doom-emacs-unstraightened)
+An elisp [GNU Emacs](https://www.gnu.org/software/emacs/) configuration for [Doom](https://github.com/doomemacs/doomemacs) for [infra-nixCfg](https://github.com/DivitMittal/infra-nixCfg) via [nix home-manager module, i.e., nix-doom-emacs-unstraightened](https://github.com/marienz/nix-doom-emacs-unstraightened)
 
 ## Related Repositories
 
-- [DivitMittal/OS-nixCfg](https://github.com/DivitMittal/OS-nixCfg): Main Nix configurations repository
+- [DivitMittal/infra-nixCfg](https://github.com/DivitMittal/infra-nixCfg): Main Nix configurations repository
 ## For AI Agents
 
 Context files (`AGENTS.md`, `CLAUDE.md`) are generated — not committed. Run `apm compile` before exploring the repo to get directory-level guidance.
