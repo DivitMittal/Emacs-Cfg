@@ -77,3 +77,105 @@
 
 ;; Set bash as the default shell for emacs commands
 (setq shell-file-name (executable-find "bash"))
+
+;; Formatting parity with NvChad's conform setup
+(setq +format-with-lsp nil
+      +format-preserve-indentation t)
+
+(use-package! apheleia
+  :config
+  ;; Extend formatter set to cover the same spread as conform.nvim
+  (setf (alist-get 'alejandra apheleia-formatters) '("alejandra")
+        (alist-get 'kdlfmt apheleia-formatters) '("kdlfmt" "-")
+        (alist-get 'ormolu apheleia-formatters) '("ormolu")
+        (alist-get 'cabal-fmt apheleia-formatters) '("cabal-fmt")
+        (alist-get 'swift-format apheleia-formatters) '("swift-format" "-"))
+  (dolist (entry '((nix-mode . alejandra)
+                   (json-mode . prettier)
+                   (js-mode . prettier)
+                   (js-ts-mode . prettier)
+                   (typescript-mode . prettier)
+                   (tsx-ts-mode . prettier)
+                   (css-mode . prettier)
+                   (html-mode . prettier)
+                   (yaml-mode . prettier)
+                   (python-mode . black)
+                   (lua-mode . stylua)
+                   (c-mode . clang-format)
+                   (c++-mode . clang-format)
+                   (sh-mode . shfmt)
+                   (bash-ts-mode . shfmt)
+                   (fish-mode . fish-indent)
+                   (haskell-mode . ormolu)
+                   (cabal-mode . cabal-fmt)
+                   (kdl-mode . kdlfmt)
+                   (swift-mode . swift-format)))
+    (setf (alist-get (car entry) apheleia-mode-alist) (cdr entry)))
+  (apheleia-global-mode +1))
+
+;; Indent detection akin to guess-indent.nvim
+(use-package! dtrt-indent
+  :hook (prog-mode . dtrt-indent-mode)
+  :config (setq dtrt-indent-verbosity 0))
+
+;; LSP UI to mirror lspsaga/trouble experience
+(use-package! lsp-ui
+  :after lsp-mode
+  :hook (lsp-mode . lsp-ui-mode)
+  :config
+  (setq lsp-ui-doc-show-with-cursor t
+        lsp-ui-doc-delay 0.1
+        lsp-ui-peek-enable t
+        lsp-ui-sideline-enable t))
+
+(use-package! consult-lsp
+  :after lsp-mode)
+
+;; Avy jump as a lightweight flash.nvim analogue
+(after! evil
+  (map! :leader
+        :desc "Avy jump" "<return>" #'avy-goto-char-timer))
+
+;; Dirvish + dired-subtree to mirror yazi.nvim
+(use-package! dirvish
+  :init (dirvish-override-dired-mode)
+  :config
+  (map! :leader
+        :desc "Dirvish" "-" #'dirvish)
+  (setq dirvish-mode-line-height 18))
+
+(use-package! dired-subtree
+  :after dired
+  :config (map! :after dired :map dired-mode-map
+                :desc "Toggle subtree" "TAB" #'dired-subtree-toggle))
+
+;; Notes/PKM inspired by zk.nvim
+(use-package! denote
+  :init (setq denote-directory (expand-file-name "notes" org-directory))
+  :config
+  (map! :leader
+        (:prefix ("n" . "notes")
+         :desc "New note" "n" #'denote
+         :desc "Search notes" "s" #'denote-find-file
+         :desc "Link note" "l" #'denote-link
+         :desc "Backlinks" "b" #'denote-link-add-links)))
+
+;; Copilot parity with copilot.lua
+(defun +copilot-buffer-small-p ()
+  (< (buffer-size) 300000))
+
+(use-package! copilot
+  :hook (prog-mode . copilot-mode)
+  :config
+  (setq copilot-max-char 300000
+        copilot-enable-predicates '(+copilot-buffer-small-p)
+        copilot-disable-predicates
+        (list (lambda () (or (derived-mode-p 'text-mode 'org-mode 'markdown-mode))))
+        copilot-idle-delay 0.2)
+  (map! :leader
+        (:prefix ("C" . "copilot")
+         :desc "Accept completion" "a" #'copilot-accept-completion
+         :desc "Accept word" "w" #'copilot-accept-completion-by-word
+         :desc "Accept line" "l" #'copilot-accept-completion-by-line
+         :desc "Next suggestion" "n" #'copilot-next-completion
+         :desc "Prev suggestion" "p" #'copilot-previous-completion)))
