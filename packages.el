@@ -9,6 +9,24 @@
 ;; To install SOME-PACKAGE from MELPA, ELPA or emacsmirror:
 ;(package! some-package)
 
+;; Formatting and indentation parity with NvChad's conform/guess-indent
+(package! dtrt-indent)
+
+;; Navigation and UI helpers akin to flash/smart-splits/yazi
+(package! dirvish)
+(package! dired-subtree)
+
+;; LSP UI and navigation comparable to lspsaga/trouble
+(package! lsp-ui)
+(package! consult-lsp)
+
+;; Notes/PKM similar to zk.nvim
+(package! denote)
+
+;; AI assistance comparable to copilot/codecompanion
+(package! copilot
+  :recipe (:host github :repo "copilot-emacs/copilot.el"))
+
 ;; To install a package directly from a remote git repo, you must specify a
 ;; `:recipe'. You'll find documentation on what `:recipe' accepts here:
 ;; https://github.com/radian-software/straight.el#the-recipe-format
