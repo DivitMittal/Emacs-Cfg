@@ -1,4 +1,5 @@
 {
+  ghaPins,
   lib,
   common-permissions,
   common-actions,
@@ -41,7 +42,7 @@ in {
           ++ [
             {
               name = "Update flake.lock";
-              uses = "DeterminateSystems/update-flake-lock@da03c0f078bc4b2c37ee4f7e072d34bf8f188bb3"; # v29
+              uses = ghaPins.updateFlakeLock;
             }
           ]);
     };
