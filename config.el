@@ -35,8 +35,10 @@
 ;; If you use `org' and don't want your org files in the default location below,
 ;; change `org-directory'. It must be set before org loads!
 ;; Shared with Neovim (see Vim-Cfg/lua/plugins/org.lua) and synced with the vault.
-;; `org-roam-directory' defaults to "roam" under this, which is where org-roam.nvim writes.
+;; Set org-roam-directory explicitly with file-truename so symlinks (e.g. ~/PKMS/Vaults/Main)
+;; and Doom defaults never diverge from org-roam.nvim.
 (setq org-directory "~/Sync/Vaults/Main/org")
+(setq org-roam-directory (file-truename (expand-file-name "roam" org-directory)))
 
 ;; Graph view of the roam notes; the PKMS devshell's `org-graph` launches it.
 (use-package! org-roam-ui
