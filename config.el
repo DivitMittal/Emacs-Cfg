@@ -149,17 +149,6 @@
   :config (map! :after dired :map dired-mode-map
                 :desc "Toggle subtree" "TAB" #'dired-subtree-toggle))
 
-;; Notes/PKM inspired by zk.nvim
-(use-package! denote
-  :init (setq denote-directory (expand-file-name "notes" org-directory))
-  :config
-  (map! :leader
-        (:prefix ("n" . "notes")
-         :desc "New note" "n" #'denote
-         :desc "Search notes" "s" #'denote-find-file
-         :desc "Link note" "l" #'denote-link
-         :desc "Backlinks" "b" #'denote-link-add-links)))
-
 ;; Copilot parity with copilot.lua
 (defun +copilot-buffer-small-p ()
   (< (buffer-size) 300000))

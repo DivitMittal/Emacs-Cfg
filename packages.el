@@ -20,9 +20,6 @@
 (package! lsp-ui)
 (package! consult-lsp)
 
-;; Notes/PKM similar to zk.nvim
-(package! denote)
-
 ;; AI assistance comparable to copilot/codecompanion
 (package! copilot
   :recipe (:host github :repo "copilot-emacs/copilot.el"))
